@@ -120,7 +120,7 @@ def sweep(d, rng):
 # ----------------------------------------------------------------------------- figure
 def figure(d_by_grid, sw):
     cmap = ListedColormap(["#f7f7f5", BLUE_RAMP[4], BLUE_RAMP[8], BLUE_RAMP[12]])
-    fig, axes = plt.subplots(2, 3, figsize=(8.0, 6.0), gridspec_kw={"width_ratios": [1.15, 1, 1]})
+    fig, axes = plt.subplots(2, 3, figsize=(8.0, 7.4), gridspec_kw={"width_ratios": [1.15, 1, 1]})
     for r, g in enumerate(("paper", "full")):
         d = d_by_grid[g]
         ax = axes[r, 0]
@@ -136,8 +136,7 @@ def figure(d_by_grid, sw):
         ax.set_xlabel("λ")
         ax.set_ylabel("reference risk (N=4952)")
         ax.set_title(f"({'ad'[r]}) {g} grid, K0=3, τ=5", fontsize=9)
-        ax.legend(fontsize=6.2, loc="upper center", ncol=2)
-        ax.set_ylim(top=ax.get_ylim()[1] * 1.25)
+        ax.legend(fontsize=6.2, loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2)
         for c, (yname, yvals, fixed) in enumerate((("K0", K0S, ("tau", 5)), ("tau", TAUS, ("K0", 3)))):
             ax = axes[r, c + 1]
             s = sw[(sw.grid == g) & (sw[fixed[0]] == fixed[1])]
@@ -147,7 +146,8 @@ def figure(d_by_grid, sw):
             ax.imshow(np.minimum(Kp.values, 4) - 1, cmap=cmap, vmin=0, vmax=3, aspect="auto", origin="lower")
             for (a, b), k in np.ndenumerate(Kp.values):
                 sb = Sp.values[a, b]
-                txt = f"{sb:.0f}" if k > 1 and np.isfinite(sb) else ""
+                every_other = round(Kp.columns[b] * 100) % 10 == 0  # label gamma = 0, 0.1, 0.2, ... only
+                txt = f"{sb:.0f}" if k > 1 and np.isfinite(sb) and every_other else ""
                 ax.text(b, a, txt, ha="center", va="center", fontsize=5.2, color="white" if k >= 3 else INK)
             xt = [i for i, gm in enumerate(Kp.columns) if np.isclose(gm * 10, round(gm * 10)) and round(gm * 10) % 2 == 0]
             ax.set_xticks(xt)
@@ -164,8 +164,8 @@ def figure(d_by_grid, sw):
     for k, col in zip(range(1, 5), cmap.colors):
         axes[0, 2].bar([0], [0], color=col, label=f"K={k}" if k < 4 else "K≥4")
     axes[0, 2].legend(fontsize=6.5, loc="upper left", bbox_to_anchor=(1.01, 1.0), title="K (osc)", title_fontsize=7)
-    fig.text(0.01, 0.005, "Heatmap numbers: smallest prominence / osc half-width (Δ/h) at N=4952; recovery needs "
-             "Δ/h ≳ 2–4, and h ∝ 1/√n. Orange box: the paper's loss (γ=0.35, K0=3, τ=5).",
+    fig.text(0.01, 0.005, "Heatmap numbers (every 0.1 in γ): smallest prominence / osc half-width (Δ/h) at N=4952; "
+             "recovery needs Δ/h ≳ 2–4, and h ∝ 1/√n. Orange box: the paper's loss (γ=0.35, K0=3, τ=5).",
              fontsize=6.5, color=INK2)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     save(fig, FIG / "loss_sweep")
