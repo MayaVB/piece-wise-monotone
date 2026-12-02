@@ -1,0 +1,138 @@
+{
+  "paper/class_aware": {
+    "selector": "osc",
+    "K": 2,
+    "directions": [
+      -1,
+      1
+    ],
+    "turning_idx": [
+      95.0
+    ],
+    "turning_type": [
+      -1
+    ],
+    "turning_block": [
+      [
+        95,
+        95
+      ]
+    ],
+    "segment_amplitudes": [
+      0.08136583637622574,
+      0.01669152534320273
+    ],
+    "prominences": [
+      0.01669152534320273
+    ],
+    "turning_lambda": [
+      0.3684924623115578
+    ],
+    "N": 4952,
+    "m": 200,
+    "grid_lo": 0.02,
+    "grid_hi": 0.75
+  },
+  "full/class_aware": {
+    "selector": "osc",
+    "K": 2,
+    "directions": [
+      -1,
+      1
+    ],
+    "turning_idx": [
+      71.0
+    ],
+    "turning_type": [
+      -1
+    ],
+    "turning_block": [
+      [
+        71,
+        71
+      ]
+    ],
+    "segment_amplitudes": [
+      0.3173875709022463,
+      0.046486177353850244
+    ],
+    "prominences": [
+      0.046486177353850244
+    ],
+    "turning_lambda": [
+      0.35678391959798994
+    ],
+    "N": 4952,
+    "m": 200,
+    "grid_lo": 0.0,
+    "grid_hi": 1.0
+  },
+  "paper/class_agnostic": {
+    "selector": "osc",
+    "K": 2,
+    "directions": [
+      -1,
+      1
+    ],
+    "turning_idx": [
+      124.0
+    ],
+    "turning_type": [
+      -1
+    ],
+    "turning_block": [
+      [
+        124,
+        124
+      ]
+    ],
+    "segment_amplitudes": [
+      0.10279200075406658,
+      0.012341027506206803
+    ],
+    "prominences": [
+      0.012341027506206803
+    ],
+    "turning_lambda": [
+      0.4748743718592965
+    ],
+    "N": 4952,
+    "m": 200,
+    "grid_lo": 0.02,
+    "grid_hi": 0.75
+  },
+  "full/class_agnostic": {
+    "selector": "osc",
+    "K": 2,
+    "directions": [
+      -1,
+      1
+    ],
+    "turning_idx": [
+      96.0
+    ],
+    "turning_type": [
+      -1
+    ],
+    "turning_block": [
+      [
+        96,
+        96
+      ]
+    ],
+    "segment_amplitudes": [
+      0.33955886899421256,
+      0.05436427150868939
+    ],
+    "prominences": [
+      0.05436427150868939
+    ],
+    "turning_lambda": [
+      0.4824120603015075
+    ],
+    "N": 4952,
+    "m": 200,
+    "grid_lo": 0.0,
+    "grid_hi": 1.0
+  }
+}

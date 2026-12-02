@@ -1,0 +1,38 @@
+# COCO 2017 val object-detection setup (follows arXiv 2604.01502, Sec. 6.2;
+# unspecified details resolved as agreed in the Stage-1 plan).
+data:
+  coco_root: /home/dsi/mayavb/datasets/coco2017
+  image_dir: val2017
+  ann_file: annotations/instances_val2017.json
+
+detector:
+  arch: fasterrcnn_resnet50_fpn      # torchvision v1 architecture
+  weights: COCO_V1                   # box AP 37.0
+  box_score_thresh: 0.01             # below default 0.05 so the [0,1] grid is not truncated early
+  box_detections_per_img: 300        # above default 100 for the same reason
+  batch_size: 4
+  num_workers: 8
+  device: cuda:0
+  out: data/coco/predictions_val2017.npz
+
+loss:
+  gamma: 0.35
+  K0: 3
+  tau: 5
+  iou_thresh: 0.3
+
+pool:
+  exclude_crowd: true      # iscrowd=1 GT boxes are dropped (not counted in n_gt, cannot be matched)
+  require_gt: true         # images with no non-crowd GT are excluded (loss undefined)
+  paper_subset_size: 3000  # paper-faithful random subset of the pool
+  seed: 20261111
+
+grids:
+  paper: {lo: 0.02, hi: 0.75, m: 200}   # primary (paper)
+  full:  {lo: 0.0,  hi: 1.0,  m: 200}   # secondary
+  # m-ablation on the paper range
+  ablation_m: [25, 50, 100, 400, 800, 1600]
+
+matching: [class_aware, class_agnostic]   # class_aware is primary
+
+out_dir: data/coco/losses

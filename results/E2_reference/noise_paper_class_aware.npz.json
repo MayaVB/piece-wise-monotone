@@ -1,0 +1,55 @@
+{
+  "arrays": {
+    "grid": [
+      [
+        200
+      ],
+      "float64"
+    ],
+    "s": [
+      [
+        200
+      ],
+      "float64"
+    ],
+    "corr": [
+      [
+        200,
+        200
+      ],
+      "float64"
+    ],
+    "lags": [
+      [
+        61
+      ],
+      "int64"
+    ],
+    "acf": [
+      [
+        61
+      ],
+      "float64"
+    ]
+  },
+  "meta": {
+    "key": "paper/class_aware/full"
+  },
+  "env": {
+    "timestamp": "2026-12-02T22:37:23",
+    "host": "dsiaudience01",
+    "python": "3.9.25",
+    "platform": "Linux-5.14.0-687.61.1.el9_8.0.1.x86_64-x86_64-with-glibc2.34",
+    "argv": [
+      "scripts/03_reference.py",
+      "--skip-stability"
+    ],
+    "numpy": "2.0.2",
+    "scipy": "1.13.1",
+    "numba": "0.60.0",
+    "sklearn": "1.6.1",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "matplotlib": "3.9.2"
+  }
+}

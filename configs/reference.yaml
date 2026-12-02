@@ -1,0 +1,42 @@
+# E2: reference risk curve and reference structure (K_ref, turning points).
+losses_dir: data/coco/losses
+out: results/E2_reference
+figures: figures/E2
+seed: 20261111
+
+primary: {grid: paper, match: class_aware, pool: full}   # defines K_ref used downstream
+primary_selector: osc     # approved 2026-11-11 (band, cv kept as comparators)
+
+variants:
+  - {grid: paper, match: class_aware}
+  - {grid: full, match: class_aware}
+  - {grid: paper, match: class_agnostic}
+  - {grid: full, match: class_agnostic}
+pools: [full, paper_subset]
+
+selectors: [band, osc, hoeffding, cv, bic, sign]
+K_max: 15
+params:
+  band: {beta: 0.1, B: 2000, studentize: true, scheme: efron, s_floor: 0.001}
+  osc: {beta: 0.1, B: 2000, scheme: efron}
+  hoeffding: {beta: 0.1}
+  cv: {V: 10, repeats: 5, one_se: true}
+
+eta_grid: {log10_lo: -9, log10_hi: -2, num: 141}
+
+# bootstrap stability of the reference structure itself (resample the full pool)
+stability:
+  variants:
+    - {grid: paper, match: class_aware}
+    - {grid: full, match: class_aware}
+  B_outer: 500
+  selectors: [band, osc, hoeffding, cv, bic, sign]
+  params:
+    band: {beta: 0.1, B: 500, studentize: true, scheme: efron, s_floor: 0.001}
+    osc: {beta: 0.1, B: 500, scheme: efron}
+    cv: {V: 10, repeats: 1, one_se: true}
+  n_jobs: 32
+
+# noise structure (used later to calibrate the synthetic experiment)
+noise:
+  max_lag: 60

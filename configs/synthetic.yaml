@@ -1,0 +1,46 @@
+# E5: controlled synthetic experiment with known K.
+# Every cell = base settings overridden by one point of a study's product grid.
+out: results/E5_synthetic
+seed: 20261113
+reps: 200
+chunk: 25                  # repetitions per parallel task
+n_jobs: 32
+eval:                      # pwm.evaluate.EvalSpec (same code as COCO E3)
+  K_max: 15
+  B: 500
+  betas: [0.05, 0.1, 0.2]
+  cv_V: [10]
+  tp_settings: [osc_b0.1, band_b0.1, cv10_1se, bic, hoeff_b0.1]
+  eta: {log10_lo: -9, log10_hi: -2, num: 141}
+
+# calibrate both generators to COCO's measured noise (paper grid, full pool)
+calibration:
+  coco: {grid: paper, match: class_aware, losses_dir: data/coco/losses, reference_dir: results/E2_reference}
+  n_sim: 20000
+  beta: 0.1
+  copula: {ell_log10_lo: -3, ell_log10_hi: 3, num: 37, include_inf: true}   # rho from sd, ell matches c_osc
+  step: {J: 3, M: 1, s_max: 0.35, num: 36}   # s matches c_osc (M=1: most noise per unit of range)
+
+base:
+  curve: pw                # pw = make_curve(...); coco_like = COCO paper-grid reference fit
+  K: 3
+  amplitude: 0.02          # rise/fall of every piece = prominence of every turning point
+  short_frac: null
+  shape: linear
+  level: 0.35
+  start: dec
+  m: 200
+  n: 1000
+  generator: copula        # copula | step ; parameters default to the COCO calibration
+  rho: null
+  ell: null
+
+studies:
+  phase:      {K: [1, 2, 3, 4, 6], amplitude: [0.005, 0.01, 0.02, 0.04, 0.08], n: [100, 200, 500, 1000, 2000, 5000]}
+  corr:       {K: [2, 4], n: [500, 2000], ell: [0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, .inf]}
+  noise:      {K: [2, 4], n: [1000], rho: [0.1, 0.25, 0.5, 0.75, 1.0]}
+  short:      {K: [3], amplitude: [0.01, 0.02, 0.04], short_frac: [0.01, 0.02, 0.05, 0.1, 0.2, 0.333], m: [25, 50, 100, 200, 400, 800]}
+  grid_m:     {K: [2, 4], n: [500, 2000], m: [25, 50, 100, 200, 400, 800, 1600]}
+  shape:      {K: [2, 4], amplitude: [0.04], n: [500, 2000], shape: [linear, cosine]}
+  coco_like:  {curve: [coco_like], n: [100, 200, 500, 1000, 2000, 5000], generator: [copula, step]}
+  generator:  {K: [1, 2, 3, 4, 6], amplitude: [0.01, 0.02, 0.04], n: [200, 1000, 5000], generator: [step], level: [0.5]}

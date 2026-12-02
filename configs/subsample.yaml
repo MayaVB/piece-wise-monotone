@@ -1,0 +1,32 @@
+# E3 (subsampling recovery of the COCO reference structure) + E4 (sensitivity to
+# eta, band level beta, CV folds V) -- all from the same paired subsamples.
+losses_dir: data/coco/losses
+reference_dir: results/E2_reference      # reference_structure.json + reference_<grid>_<match>.npz (osc)
+out: results/E3_subsample
+seed: 20261112
+match: class_aware
+grids: [paper, full]
+n_values: [100, 200, 500, 1000, 2000]
+reps: 500
+store_curves: 8            # keep the first few subsample curves per cell for plotting
+eval:                      # pwm.evaluate.EvalSpec
+  K_max: 15
+  B: 1000
+  scheme: efron
+  betas: [0.01, 0.05, 0.1, 0.2, 0.3, 0.5]
+  cv_V: [5, 10, 20]
+  s_floor: 0.001
+  eta: {log10_lo: -9, log10_hi: -2, num: 141}
+  tp_settings: [osc_b0.1, band_b0.1, cv10_1se, bic, hoeff_b0.1]
+# disjoint-split robustness: per repetition, the reference is rebuilt from the
+# N - n images NOT in the subsample (K via osc, turning points of its K_ref fit)
+disjoint: {B: 500, beta: 0.1}
+
+# m-ablation on the paper range: reference K_ref(m) is recomputed per grid (osc, full pool)
+ablation_m:
+  grids: [paper_m25, paper_m50, paper_m100, paper, paper_m400, paper_m800, paper_m1600]
+  n_values: [200, 500, 1000, 2000]
+  reps: 200
+  ref: {B: 2000, beta: 0.1}
+  eval: {B: 500, betas: [0.1], cv_V: [10], tp_settings: [osc_b0.1, band_b0.1, cv10_1se, bic]}
+n_jobs: 32
